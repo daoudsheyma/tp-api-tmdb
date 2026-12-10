@@ -1,0 +1,389 @@
+{
+  "info": {
+    "_postman_id": "f1a51313-f637-42c0-b7f5-9424f0b03c91",
+    "name": "TP API TMDB",
+    "description": "TP d'utilisation de l'API TMDB (The Movie Database) avec Postman.\n\n**URL de base :** [https://api.themoviedb.org/3](https://api.themoviedb.org/3)\n\n**Authentification :** Bearer Token (API Read Access Token) dans l'en-tête Authorization, configuré au niveau de la collection.\n\nChaque dossier correspond à un exercice du TP.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60816564",
+    "_collection_link": "https://go.postman.co/collection/60816564-f1a51313-f637-42c0-b7f5-9424f0b03c91?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Exo 1.1",
+      "item": [
+        {
+          "name": "Exo 1.2",
+          "item": [
+            {
+              "name": "Rechercher films avec filtres",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/discover/movie?primary_release_year=2010&vote_average.gte=7&vote_count.gte=1000&sort_by=vote_average.desc&language=fr-FR",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "discover",
+                    "movie"
+                  ],
+                  "query": [
+                    {
+                      "key": "primary_release_year",
+                      "value": "2010"
+                    },
+                    {
+                      "key": "vote_average.gte",
+                      "value": "7"
+                    },
+                    {
+                      "key": "vote_count.gte",
+                      "value": "1000"
+                    },
+                    {
+                      "key": "sort_by",
+                      "value": "vote_average.desc"
+                    },
+                    {
+                      "key": "language",
+                      "value": "fr-FR"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Rechercher un film par titre.",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/search/movie?query=Inception&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "search",
+                "movie"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "Inception"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "EXO 2",
+      "item": [
+        {
+          "name": "Détails d'un film",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/27205?language=fr-FR&append_to_response=credits",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "27205"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                },
+                {
+                  "key": "append_to_response",
+                  "value": "credits"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exo 3",
+      "item": [
+        {
+          "name": "Rechercher un acteur",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/search/person?query=Leonardo DiCaprio&language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "search",
+                "person"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "Leonardo DiCaprio"
+                },
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exo 4",
+      "item": [
+        {
+          "name": "Filmographie d'un acteur",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/person/6193/movie_credits?language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "person",
+                "6193",
+                "movie_credits"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exo 5",
+      "item": [
+        {
+          "name": "Films populaires - page 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/popular?language=fr-FR&page=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "popular"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Exo 6",
+      "item": [
+        {
+          "name": "Film - Inception",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/27205?language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "27205"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Film - Titanic",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Film - Le Loup de Wall Street",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/106646?language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "106646"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Film - Shutter Island",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/11324?language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "11324"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Film - Django Unchained",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/68718?language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "68718"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Film - Les Infiltrés",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/movie/1422?language=fr-FR",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "movie",
+                "1422"
+              ],
+              "query": [
+                {
+                  "key": "language",
+                  "value": "fr-FR"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Test films populaire",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/movie/popular?language=fr-FR",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "movie",
+            "popular"
+          ],
+          "query": [
+            {
+              "key": "language",
+              "value": "fr-FR"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{tmdb_token}}",
+        "type": "string"
+      }
+    ]
+  }
+}
